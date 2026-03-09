@@ -67,8 +67,6 @@ python -m uvicorn app.main:app --reload --port 8000
 The service starts on http://localhost:8000.
 Interactive API docs are available at http://localhost:8000/docs.
 
-## Run Tests
-
 ## API Reference
 
 ### Create a Briefing
