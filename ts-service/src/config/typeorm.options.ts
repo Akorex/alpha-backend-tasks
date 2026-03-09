@@ -1,21 +1,20 @@
-import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import { DataSourceOptions } from 'typeorm';
-
-import { SampleCandidate } from '../entities/sample-candidate.entity';
-import { SampleWorkspace } from '../entities/sample-workspace.entity';
-import { InitialStarterEntities1710000000000 } from '../migrations/1710000000000-InitialStarterEntities';
-
-export const defaultDatabaseUrl =
-  'postgres://assessment_user:assessment_pass@localhost:5432/assessment_db';
+import { TypeOrmModuleOptions } from "@nestjs/typeorm";
+import { DataSourceOptions } from "typeorm";
 
 export const getTypeOrmOptions = (
   databaseUrl: string,
 ): TypeOrmModuleOptions & DataSourceOptions => ({
-  type: 'postgres',
+  type: "postgres",
   url: databaseUrl,
-  entities: [SampleWorkspace, SampleCandidate],
-  migrations: [InitialStarterEntities1710000000000],
-  migrationsTableName: 'typeorm_migrations',
+  entities: [__dirname + "/../**/*.entity.{ts,js}"],
+  migrations: [__dirname + "/../migrations/*.{ts,js}"],
+  migrationsTableName: "typeorm_migrations",
   synchronize: false,
   logging: false,
+  // ssl: true,
+  // extra: {
+  //   ssl: {
+  //     rejectUnauthorized: false,
+  //   },
+  // },
 });

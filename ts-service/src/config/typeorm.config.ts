@@ -1,10 +1,13 @@
-import 'dotenv/config';
-import { DataSource } from 'typeorm';
+import "dotenv/config";
+import { DataSource } from "typeorm";
+import { getTypeOrmOptions } from "./typeorm.options";
 
-import { defaultDatabaseUrl, getTypeOrmOptions } from './typeorm.options';
+const databaseUrl = process.env.DATABASE_URL;
 
-const dataSource = new DataSource(
-  getTypeOrmOptions(process.env.DATABASE_URL ?? defaultDatabaseUrl),
-);
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL environment variable is not set.");
+}
+
+const dataSource = new DataSource(getTypeOrmOptions(databaseUrl));
 
 export default dataSource;

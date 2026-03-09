@@ -1,14 +1,33 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
+import { ConfigModule, ConfigService } from "@nestjs/config";
 
-import { FakeSummarizationProvider } from './fake-summarization.provider';
-import { SUMMARIZATION_PROVIDER } from './summarization-provider.interface';
+import { FakeSummarizationProvider } from "./fake-summarization.provider";
+import { GeminiSummarizationProvider } from "./gemini-summarization.provider";
+import { SUMMARIZATION_PROVIDER } from "./summarization-provider.interface";
 
 @Module({
+  imports: [ConfigModule],
   providers: [
     FakeSummarizationProvider,
+    GeminiSummarizationProvider,
     {
       provide: SUMMARIZATION_PROVIDER,
-      useExisting: FakeSummarizationProvider,
+      inject: [
+        ConfigService,
+        FakeSummarizationProvider,
+        GeminiSummarizationProvider,
+      ],
+      useFactory: (
+        configService: ConfigService,
+        fake: FakeSummarizationProvider,
+        gemini: GeminiSummarizationProvider,
+      ) => {
+        const apiKey = configService.get<string>("GEMINI_API_KEY");
+        if (apiKey) {
+          return gemini;
+        }
+        return fake;
+      },
     },
   ],
   exports: [SUMMARIZATION_PROVIDER, FakeSummarizationProvider],
