@@ -1,6 +1,6 @@
 # InsightOps Python Service Starter
 
-FastAPI starter service for the backend assessment.
+A FastAPI service for creating and rendering professional analyst briefing reports. Analysts submit structured briefing data, which is stored relationally, transformed into a view model, and rendered as a professional HTML report using server-side Jinja2 templating.
 
 This service includes:
 
